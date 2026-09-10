@@ -1,0 +1,39 @@
+:root {
+  --color-brand: #848cff;
+  --color-brand-hover: #003699;
+  --color-bg-body: #f5f4f1;
+  --color-bg-card: #ebeae7;
+  --color-border: #c2c1be;
+  --color-text: #313d44;
+  --color-text-secondary: #5b676f;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  --font-display: "against", sans-serif;
+  --font-body: "Liberation Sans", sans-serif;
+  --text-sm: clamp(0.875rem, 0.9vw, 1rem);
+  --text-base: clamp(1rem, 1vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.5vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 2.5vw, 2.5rem);
+  --text-2xl: clamp(2rem, -0.5rem + 8vw, 3.5rem);
+
+  --transition-fast: 0.3s ease;
+  --border-base: 1px solid var(--color-border);
+  --max-width: 1440px;
+  --radius-md: 0.5rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 /0.08);
+}
+
+[data-theme="dark"] {
+  --color-text: #f5f4f1;
+  --color-text-secondary: #c0c2c4;
+  --color-bg-body: #333333;
+  --color-bg-card: #434343;
+  --color-border: #5c5c5c;
+}

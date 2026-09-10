@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g fill="none" fill-rule="evenodd">
+    <path fill="#5b68c0" d="M8 50.92c0-2.213 1.775-4.22 3.97-4.484l19.905-2.393 19.906 2.393c2.192.263 3.969 2.265 3.969 4.485v12.122H8z"/>
+    <path fill="#ffdd95" d="M23.966 41.082c-3.968-3.765-6.591-9.859-6.591-14.949 0-8.008 6.492-14.5 14.5-14.5s14.5 6.492 14.5 14.5c0 5.09-2.623 11.184-6.59 14.95v8.823s-5.363 1.91-7.91 1.91-7.91-1.91-7.91-1.91z"/>
+    <path fill="#ffaf40" d="M17.875 14.5c0-3.038 2.458-5.5 5.501-5.5h26.499v5.5c0 3.038-2.458 5.5-5.501 5.5H17.875z"/>
+    <path stroke="#979797" stroke-linecap="round" stroke-width="2" d="M15 28V12.991h0C15 9.131 17.542 6 20.672 6h22.656C46.461 6 49 9.129 49 12.991V28"/>
+    <path stroke="#868686" stroke-linecap="round" stroke-width="2" d="M38 46h0c9.941 0 18-8.059 18-18"/>
+    <rect width="9" height="2" x="29" y="45" stroke="#ff5eac" stroke-width="2" rx="1"/>
+    <rect width="8" height="17" x="46" y="18" fill="#ff5eac" rx="2"/>
+    <rect width="8" height="17" x="10" y="18" fill="#ff5eac" rx="2"/>
+    <path stroke="#979797" stroke-width="2" d="M55 24h1v5h-1z"/>
+  </g>
+</svg>

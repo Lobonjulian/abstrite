@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "Liberation Sans";
+  src:
+    url("../assets/fonts/LiberationSans.woff2") format("woff2"),
+    url("../assets/fonts/LiberationSans.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "against";
+  src:
+    url("../assets/fonts/Against.woff2") format("woff2"),
+    url("../assets/fonts/Against.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

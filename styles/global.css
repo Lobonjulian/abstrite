@@ -1,0 +1,183 @@
+@import "./fonts.css";
+@import "./variable.css";
+@import "./reset.css";
+
+.header {
+  padding: var(--spacing-md) var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-text);
+  color: var(--color-bg-body);
+
+  .btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--text-base);
+    cursor: pointer;
+    border-radius: var(--spacing-xs);
+    transition: var(--transition-fast);
+  }
+
+  .btn--primary {
+    background-color: var(--color-brand);
+    color: var(--color-bg-card);
+    &:hover {
+      background-color: var(--color-brand-hover);
+    }
+  }
+
+  .btn--outline {
+    background-color: transparent;
+    border: var(--border-base);
+    color: var(--color-bg-body);
+    &:hover {
+      background-color: var(--color-bg-card);
+      color: var(--color-text);
+    }
+  }
+}
+
+main {
+  .hero {
+    padding-block: var(--spacing-3xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    background-color: var(--color-bg-card);
+
+    .hero__title {
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+      text-align: center;
+    }
+
+    .hero__search {
+      position: relative;
+      width: min(600px, calc(100% - 2 * var(--spacing-md)));
+
+      #buscador {
+        width: 100%;
+        background-color: var(--color-bg-body);
+        font-size: var(--text-base);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border: var(--border-base);
+        border-radius: var(--spacing-xs);
+        &:focus {
+          outline: none;
+          border-color: var(--color-brand);
+        }
+      }
+      svg {
+        --size: 24px;
+        position: absolute;
+        top: 50%;
+        right: var(--spacing-sm);
+        width: var(--size);
+        height: var(--size);
+        fill: var(--color-brand);
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  #themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+      padding: var(--spacing-md);
+      display: flex;
+      gap: var(--spacing-md);
+      background-color: var(--color-bg-card);
+      border-radius: var(--spacing-sm);
+
+      .card__icon {
+        --size: 100px;
+        width: var(--size);
+        height: var(--size);
+      }
+
+      .card__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--spacing-sm);
+
+        .card__title {
+          font-size: var(--text-base);
+          font-family: var(--font-display);
+        }
+
+        .card__description {
+          font-size: var(--text-sm);
+          color: var(--color-text-muted);
+        }
+      }
+      .btn--outline {
+        align-self: flex-start;
+        border: none;
+        cursor: pointer;
+        color: var(--color-brand);
+      }
+    }
+  }
+}
+
+.footer {
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  background-color: var(--color-text);
+  color: var(--color-bg-body);
+
+  .footer__links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xl);
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+    .footer__column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+
+      .footer__title {
+        font-size: var(--text-base);
+        font-family: var(--font-display);
+      }
+
+      .footer__link {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        a {
+          font-size: var(--text-sm);
+          color: var(--color-bg-body);
+          text-decoration: none;
+          transition: var(--transition-fast);
+          &:hover {
+            color: var(--color-brand);
+          }
+        }
+      }
+    }
+  }
+
+  .footer__copyright {
+    padding-block: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+    border-bottom: var(--border-base);
+  }
+}
