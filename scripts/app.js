@@ -1,8 +1,11 @@
-import { FOOTER_DATA, helpCards } from "./data.js";
+import { FOOTER_DATA } from "./data.js";
 
-const themesElement = document.getElementById("themes");
 const footerLinksElement = document.querySelector(".footer__links");
-function renderCards() {
+const buscadorElement = document.getElementById("buscador");
+
+let allHelp = [];
+
+function renderCards(helpCards, container) {
   const html = helpCards
     .map(
       (card) => `
@@ -20,7 +23,7 @@ function renderCards() {
     )
     .join("");
 
-  themesElement.setHTMLUnsafe(html);
+  container.setHTMLUnsafe(html);
 }
 
 function renderFooter() {
@@ -48,5 +51,69 @@ function renderFooter() {
   footerLinksElement.setHTMLUnsafe(htmlColumns);
 }
 
-renderCards();
+function filterHelpCards(text) {
+  const textLower = text.toLowerCase().trim();
+  if (textLower === "") {
+    return allHelp;
+  }
+
+  return allHelp.filter((card) => {
+    const title = card.title.toLowerCase();
+    const description = card.description.toLowerCase();
+    return title.includes(textLower) || description.includes(textLower);
+  });
+}
+
+let debounceTimer;
+
+buscadorElement.addEventListener("input", (event) => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    const text = event.target.value;
+    const filteredCards = filterHelpCards(text);
+
+    const contentElement = document.getElementById("themes-content");
+    const statusElement = document.getElementById("themes-status");
+
+    if (filteredCards.length === 0) {
+      statusElement.innerHTML =
+        '<p class="empty-message">No se encontraron temas que coincidan con la búsqueda.</p>';
+      contentElement.innerHTML = "";
+    } else {
+      statusElement.innerHTML = "";
+      renderCards(filteredCards, contentElement);
+    }
+  }, 300);
+});
+
+async function renderCardsAsync() {
+  const statusElement = document.getElementById("themes-status");
+  const contentElement = document.getElementById("themes-content");
+
+  statusElement.innerHTML = '<div class="skeleton"></div>';
+  contentElement.innerHTML = "";
+
+  try {
+    const response = await fetch("./data/help.json");
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const helpCards = await response.json();
+
+    allHelp = helpCards;
+
+    statusElement.innerHTML = "";
+
+    if (helpCards.length === 0) {
+      statusElement.innerHTML = '<p class="empty-message">No hay temas disponibles.</p>';
+    } else {
+      renderCards(helpCards, contentElement);
+    }
+  } catch (error) {
+    statusElement.innerHTML = `<p class="error-message">Error al cargar los temas: ${error.message}</p>`;
+    contentElement.innerHTML = "";
+  }
+}
+
+renderCardsAsync();
 renderFooter();

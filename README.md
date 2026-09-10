@@ -3,35 +3,30 @@
 ## Especificación Técnica y Alcance
 
 **Documento:** ESPEC-2026-002
-**Versión:** 0.1  
-**Fecha:** Sábado, 15 de agosto de 2026  
+**Versión:** 0.2  
+**Fecha:** Jueves, 10 de septiembre de 2026
 **Preparado por:** Ingeniería Frontend  
-**Estado:** Fase 1 completada (estructura estática + render data-driven)
-
+**Estado:** Release v0.2
 ---
 
 ## 1. Resumen ejecutivo
 
-**Abstrite** es un centro de ayuda moderno y accesible que conecta a los usuarios con respuestas claras mediante búsqueda, navegación fluida y una experiencia adaptativa.
+**Abstrite** es un centro de ayuda moderno con carga asíncrona de datos,
+estados de UX y búsqueda en vivo con filtrado instantáneo.
 
 ## 2. Alcance
 
-### Incluido (v0.1)
+### Incluido (v0.2)
 
-- Réplica fiel del diseño de referencia
-- Header con navegación y botones de acción
-- Hero con buscador (estructura, sin funcionalidad)
-- Grid de 6 tarjetas temáticas renderizadas desde datos
-- Footer multicolumna con enlaces organizados
-- Render data-driven (fuente única de verdad en `data.js`)
-- Assets locales (tipografías custom, iconos SVG)
-- Diseño responsivo (Grid + Flexbox con breakpoints)
+- Carga asíncrona de datos con `fetch` + `async/await`
+- Estados de UX: skeleton loader, mensajes de error y empty state
+- Búsqueda en vivo con filtrado por título y descripción
+- Debounce de 300ms para optimizar rendimiento
+- Validación de respuesta HTTP (`response.ok`)
+- Manejo robusto de errores con `try/catch`
 
-### Excluido (fuera de alcance v0.1)
+### Excluido (fuera de alcance v0.2)
 
-- Búsqueda funcional (solo estructura del input)
-- Carga asíncrona de datos (fetch/Promesas)
-- Estados de UX (loading, error, empty)
 - Páginas de detalle de artículos
 - Formulario de solicitud
 - Dark mode con persistencia
@@ -58,11 +53,16 @@
 | RNF-05 | Design tokens (variables CSS) para consistencia visual             |
 | RNF-06 | BEM para nomenclatura de componentes                               |
 
-- ⚡ Code-Splitting por Ruta: React.lazy() + Suspense para cargar vistas bajo demanda y reducir bundle inicial.
 
-- ♿ Accesibilidad WCAG 2.2 AA: aria-live, focus-visible, prefers-reduced-motion, semántica HTML estricta y navegación 100% por teclado.
+## 5. Changelog v0.2
 
-## 🛠️ Stack Tecnológico
+1. Migración de `data.js` a `help.json` con carga asíncrona
+2. Implementación de estados de UX (loading, error, empty)
+3. Búsqueda en vivo con `Array.filter()` y debounce
+4. Validación de respuesta HTTP y manejo de errores
+5. Skeleton loader animado con gradiente
+
+## 6. Stack Tecnológico
 
 > ![CSS](https://img.shields.io/badge/CSS-Variables-1572b6?style=flat&logo=css3)
 > ![Pnpm](https://img.shields.io/badge/PNPM-Variables-1572b6?style=flat&logo=PNPM)

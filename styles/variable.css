@@ -6,6 +6,8 @@
   --color-border: #c2c1be;
   --color-text: #313d44;
   --color-text-secondary: #5b676f;
+  --color-error: #b91417;
+  --color-text-muted: #8c8c8c;
 
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
