@@ -34,8 +34,9 @@
 
 [data-theme="dark"] {
   --color-text: #f5f4f1;
-  --color-text-secondary: #c0c2c4;
+  --color-text-secondary: #d2d2d3;
   --color-bg-body: #333333;
   --color-bg-card: #434343;
   --color-border: #5c5c5c;
+  --color-error: #f09193;
 }
